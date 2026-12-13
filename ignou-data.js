@@ -1,4 +1,4 @@
-// ignou-data.js — Complete IGNOU Syllabus, PYQs, Cheat Sheets & Mock Tests Database
+// ignou-data.js — Complete 100-Subject IGNOU Syllabus, PYQs, Cheat Sheets & Mock Tests Database
 const SESSIONS_24_26 = (code) => [
   { session: "June 2026", url: `https://www.ignou.ac.in/viewFile/ldd/qpjune2026/${code}.pdf` },
   { session: "Dec 2025",  url: `https://www.ignou.ac.in/viewFile/ldd/qpdec2025/${code}.pdf` },
@@ -62,12 +62,8 @@ const SUBJECTS = [
   {
     code: "BHDAE-182", name: "Hindi Bhasha Aur Sampreshan", courses: ["BAG", "BCOMG", "BSCG"], pattern: "Descriptive (50 Marks)",
     pyqs: SESSIONS_ALL("BHDAE-182", "SOH/BDP"),
-    cheatsheet: [
-      { title: "Sampreshan ke Prakar", body: "Maukhik (Verbal), Likhit (Written), and Amaukhik (Non-verbal)." }
-    ],
-    mock: [
-      { q: "In communication, 'Pratipushti' refers to:", opts: ["Channel", "Feedback", "Encoding", "Noise"], ans: 1, exp: "Pratipushti means Feedback." }
-    ]
+    cheatsheet: [{ title: "Sampreshan ke Prakar", body: "Maukhik (Verbal), Likhit (Written), and Amaukhik (Non-verbal)." }],
+    mock: [{ q: "In communication, 'Pratipushti' refers to:", opts: ["Channel", "Feedback", "Encoding", "Noise"], ans: 1, exp: "Pratipushti means Feedback." }]
   },
   {
     code: "BEGLA-135", name: "English in Daily Life", courses: ["BAG", "BCOMG"], pattern: "Descriptive (100 Marks)",
@@ -326,6 +322,104 @@ const SUBJECTS = [
     mock: [{ q: "At the Break-Even Point (BEP), total contribution equals:", opts: ["Variable Cost", "Fixed Cost", "Net Profit", "Sales"], ans: 1, exp: "At BEP, Contribution = Fixed Cost (zero profit, zero loss)." }]
   },
 
+  // ==================== B.SC / BSCG CORE (PHYSICS, CHEMISTRY, MATHS, BOTANY, ZOOLOGY) ====================
+  {
+    code: "BPHCT-131", name: "Mechanics (B.Sc Physics)", courses: ["BSCG"], pattern: "Theory + Numericals (50 Marks)",
+    pyqs: SESSIONS_24_26("BPHCT-131"),
+    cheatsheet: [{ title: "Mechanics Core", body: "Conservation of Angular Momentum, Moment of Inertia (I = Σmr²), Kepler's Laws & Special Relativity." }],
+    mock: [{ q: "Moment of inertia of a solid cylinder of mass M and radius R about its own axis is:", opts: ["MR²", "½ MR²", "⅖ MR²", "⅔ MR²"], ans: 1, exp: "I = ½ MR² for a solid cylinder about its longitudinal axis." }]
+  },
+  {
+    code: "BPHCT-133", name: "Electricity and Magnetism (B.Sc Physics)", courses: ["BSCG"], pattern: "Theory + Numericals (50 Marks)",
+    pyqs: SESSIONS_24_26("BPHCT-133"),
+    cheatsheet: [{ title: "Maxwell's Equations & Gauss Law", body: "∮ E·dA = Q/ε₀; Biot-Savart Law; Faraday's Law of Electromagnetic Induction; LCR Resonance." }],
+    mock: [{ q: "Gauss's law in electrostatics relates electric flux to:", opts: ["Magnetic field", "Enclosed electric charge", "Current density", "Potential gradient"], ans: 1, exp: "Total electric flux through a closed surface equals Q_enclosed / ε₀." }]
+  },
+  {
+    code: "BPHCT-135", name: "Thermal Physics and Statistical Mechanics", courses: ["BSCG"], pattern: "Theory + Numericals (50 Marks)",
+    pyqs: SESSIONS_24_26("BPHCT-135"),
+    cheatsheet: [{ title: "Laws of Thermodynamics", body: "Carnot Efficiency η = 1 − (T₂/T₁); Maxwell's Thermodynamic Relations; Maxwell-Boltzmann, Bose-Einstein & Fermi-Dirac statistics." }],
+    mock: [{ q: "Efficiency of a reversible Carnot engine depends ONLY on:", opts: ["Working substance", "Temperatures of source and sink", "Pressure", "Volume"], ans: 1, exp: "η = 1 − T₂/T₁ depends strictly on source and sink temperatures." }]
+  },
+  {
+    code: "BPHCT-137", name: "Waves and Optics (B.Sc Physics)", courses: ["BSCG"], pattern: "Theory + Numericals (50 Marks)",
+    pyqs: SESSIONS_24_26("BPHCT-137"),
+    cheatsheet: [{ title: "Interference, Diffraction & Polarization", body: "Young's Double Slit fringe width β = λD/d; Newton's Rings; Fraunhofer Diffraction; Brewster's Law (μ = tan i_p)." }],
+    mock: [{ q: "According to Brewster's law, when reflected light is completely plane-polarized, the angle between reflected and refracted rays is:", opts: ["0°", "45°", "90°", "180°"], ans: 2, exp: "At the polarizing angle, reflected and refracted rays are perpendicular (90°)." }]
+  },
+  {
+    code: "BCHCT-131", name: "Atomic Structure, Bonding & General Organic Chemistry", courses: ["BSCG"], pattern: "Descriptive (50 Marks)",
+    pyqs: SESSIONS_24_26("BCHCT-131"),
+    cheatsheet: [{ title: "Quantum Numbers & Hybridization", body: "VSEPR geometry, sp/sp²/sp³ hybridization, Inductive & Resonance effects, R/S and E/Z stereochemistry." }],
+    mock: [{ q: "Which quantum number determines the shape of an atomic orbital?", opts: ["Principal (n)", "Azimuthal (l)", "Magnetic (m)", "Spin (s)"], ans: 1, exp: "Azimuthal (angular momentum) quantum number l defines orbital shape." }]
+  },
+  {
+    code: "BCHCT-133", name: "Chemical Energetics, Equilibria & Functional Organic Chemistry-I", courses: ["BSCG"], pattern: "Descriptive + Numericals (50 Marks)",
+    pyqs: SESSIONS_24_26("BCHCT-133"),
+    cheatsheet: [{ title: "Thermochemistry & Haloalkanes", body: "Hess's Law, Gibbs Free Energy (ΔG = ΔH − TΔS), Le Chatelier's Principle, SN1 vs SN2 mechanisms." }],
+    mock: [{ q: "A chemical reaction is spontaneous at constant T and P when:", opts: ["ΔG > 0", "ΔG < 0", "ΔG = 0", "ΔH > 0"], ans: 1, exp: "Negative Gibbs free energy change (ΔG < 0) indicates spontaneity." }]
+  },
+  {
+    code: "BCHCT-135", name: "Solutions, Phase Equilibrium, Conductance & Electrochemistry", courses: ["BSCG"], pattern: "Descriptive + Numericals (50 Marks)",
+    pyqs: SESSIONS_24_26("BCHCT-135"),
+    cheatsheet: [{ title: "Phase Rule & Nernst Equation", body: "Gibbs Phase Rule: F = C − P + 2; Raoult's Law; Kohlrausch's Law; Nernst Equation." }],
+    mock: [{ q: "According to Gibbs Phase Rule, degrees of freedom F equals:", opts: ["C − P + 2", "C + P − 2", "P − C + 2", "C − P − 2"], ans: 0, exp: "F = C − P + 2." }]
+  },
+  {
+    code: "BCHCT-137", name: "Coordination Chemistry, States of Matter & Chemical Kinetics", courses: ["BSCG"], pattern: "Descriptive + Numericals (50 Marks)",
+    pyqs: SESSIONS_24_26("BCHCT-137"),
+    cheatsheet: [{ title: "CFT & Reaction Order", body: "Crystal Field Theory (Δ_o vs Δ_t), IUPAC nomenclature of complexes, First-order half-life t₁/₂ = 0.693 / k." }],
+    mock: [{ q: "For a first-order reaction, the half-life (t₁/₂) is:", opts: ["Directly proportional to initial concentration", "Independent of initial concentration", "Inversely proportional to initial concentration", "Zero"], ans: 1, exp: "t₁/₂ = 0.693 / k is independent of initial concentration." }]
+  },
+  {
+    code: "BMTC-131", name: "Calculus (B.Sc Mathematics)", courses: ["BSCG"], pattern: "Numerical / Proofs (100 Marks)",
+    pyqs: SESSIONS_24_26("BMTC-131"),
+    cheatsheet: [{ title: "Limits, Continuity & Integration", body: "Rolle's & Lagrange's Mean Value Theorems, L'Hôpital's Rule, Leibnitz's Theorem & Reduction Formulas." }],
+    mock: [{ q: "If f(x) is continuous on [a,b], differentiable on (a,b), and f(a)=f(b), then f'(c)=0 for some c in (a,b) is:", opts: ["Rolle's Theorem", "Cauchy's Theorem", "Taylor's Theorem", "Euler's Theorem"], ans: 0, exp: "This is the statement of Rolle's Theorem." }]
+  },
+  {
+    code: "BMTC-132", name: "Differential Equations (B.Sc Mathematics)", courses: ["BSCG"], pattern: "Numerical / Proofs (100 Marks)",
+    pyqs: SESSIONS_24_26("BMTC-132"),
+    cheatsheet: [{ title: "ODE & PDE Methods", body: "Exact differential equations (∂M/∂y = ∂N/∂x), Integrating Factors, Complementary Function + Particular Integral, Lagrange's PDE." }],
+    mock: [{ q: "A differential equation M dx + N dy = 0 is exact if and only if:", opts: ["∂M/∂x = ∂N/∂y", "∂M/∂y = ∂N/∂x", "M + N = 0", "∂M/∂y = −∂N/∂x"], ans: 1, exp: "Exactness condition is ∂M/∂y = ∂N/∂x." }]
+  },
+  {
+    code: "BMTC-133", name: "Real Analysis (B.Sc Mathematics)", courses: ["BSCG"], pattern: "Proofs / Numerical (100 Marks)",
+    pyqs: SESSIONS_24_26("BMTC-133"),
+    cheatsheet: [{ title: "Sequences, Series & Riemann Integral", body: "Bolzano-Weierstrass Theorem, Cauchy Sequences, D'Alembert's Ratio & Cauchy's Root Tests, Uniform Convergence." }],
+    mock: [{ q: "Every bounded sequence of real numbers has a convergent subsequence by:", opts: ["Bolzano-Weierstrass Theorem", "Heine-Borel Theorem", "Abel's Theorem", "Fermat's Theorem"], ans: 0, exp: "Bolzano-Weierstrass Theorem guarantees a convergent subsequence." }]
+  },
+  {
+    code: "BMTC-134", name: "Algebra (B.Sc Mathematics)", courses: ["BSCG"], pattern: "Proofs / Numerical (100 Marks)",
+    pyqs: SESSIONS_24_26("BMTC-134"),
+    cheatsheet: [{ title: "Groups, Rings & Fields", body: "Lagrange's Theorem (order of subgroup divides order of finite group), Cyclic Groups, Normal Subgroups & Ring Homomorphisms." }],
+    mock: [{ q: "By Lagrange's theorem, the order of any subgroup H of a finite group G:", opts: ["Equals |G|", "Divides |G|", "Is greater than |G|", "Is always prime"], ans: 1, exp: "Order of H always divides order of G." }]
+  },
+  {
+    code: "BBYCT-131", name: "Biodiversity (Microbes, Algae, Fungi and Archegoniates)", courses: ["BSCG"], pattern: "Descriptive + Diagrams (50 Marks)",
+    pyqs: SESSIONS_24_26("BBYCT-131"),
+    cheatsheet: [{ title: "Lower Plants & Microbes", body: "TMV & Bacteriophage structure, Cyanobacteria (Nostoc), Lichens, Bryophytes (Amphibians of plant kingdom) & Pteridophytes." }],
+    mock: [{ q: "Which plant group is commonly known as the 'Amphibians of the Plant Kingdom'?", opts: ["Algae", "Bryophytes", "Pteridophytes", "Gymnosperms"], ans: 1, exp: "Bryophytes require water for fertilization despite living on land." }]
+  },
+  {
+    code: "BBYCT-133", name: "Plant Ecology and Taxonomy", courses: ["BSCG"], pattern: "Descriptive + Diagrams (50 Marks)",
+    pyqs: SESSIONS_24_26("BBYCT-133"),
+    cheatsheet: [{ title: "Ecological Succession & ICBN", body: "Hydrosere & Xerosere, Ecological Pyramids, Bentham & Hooker's System of Classification, Herbarium techniques." }],
+    mock: [{ q: "Bentham and Hooker's classification of seed plants is a:", opts: ["Artificial system", "Natural system", "Phylogenetic system", "Numerical system"], ans: 1, exp: "Bentham & Hooker proposed the most widely used Natural system of classification." }]
+  },
+  {
+    code: "BZYCT-131", name: "Animal Diversity (B.Sc Zoology)", courses: ["BSCG"], pattern: "Descriptive + Diagrams (50 Marks)",
+    pyqs: SESSIONS_24_26("BZYCT-131"),
+    cheatsheet: [{ title: "Non-Chordates & Chordates", body: "Canal system in Porifera, Polymorphism in Coelenterata, Water vascular system in Echinodermata, Retrogressive metamorphosis in Urochordata." }],
+    mock: [{ q: "The water vascular system is a unique characteristic feature of phylum:", opts: ["Mollusca", "Annelida", "Echinodermata", "Arthropoda"], ans: 2, exp: "Echinoderms (like starfish) possess a water vascular system." }]
+  },
+  {
+    code: "BZYCT-133", name: "Comparative Anatomy and Developmental Biology of Vertebrates", courses: ["BSCG"], pattern: "Descriptive + Diagrams (50 Marks)",
+    pyqs: SESSIONS_24_26("BZYCT-133"),
+    cheatsheet: [{ title: "Vertebrate Organ Systems & Embryology", body: "Evolution of aortic arches & heart in vertebrates, Gametogenesis, Types of eggs & cleavage, Extra-embryonic membranes in chick." }],
+    mock: [{ q: "How many chambers are present in the heart of birds and mammals?", opts: ["Two", "Three", "Four", "Five"], ans: 2, exp: "Birds and mammals have completely divided 4-chambered hearts." }]
+  },
+
   // ==================== BCA CORE ====================
   {
     code: "BCS-011", name: "Computer Basics & PC Software", courses: ["BCA"], pattern: "Descriptive (100 Marks)",
@@ -448,5 +542,109 @@ const SUBJECTS = [
     pyqs: SESSIONS_24_26("MCO-05"),
     cheatsheet: [{ title: "Managerial Control", body: "Standard Costing & Variance Analysis, Responsibility Accounting, Zero-Base Budgeting & Transfer Pricing." }],
     mock: [{ q: "In Zero-Base Budgeting (ZBB), every budget cycle starts from:", opts: ["Previous year's actuals", "A zero base (fresh justification)", "5% inflation increment", "Fixed overhead only"], ans: 1, exp: "ZBB requires justifying every expense from scratch each period." }]
+  },
+
+  // ==================== POSTGRADUATE M.A. CORE (MEG, MPS, MHI, MSO) ====================
+  {
+    code: "MEG-01", name: "British Poetry (M.A. English)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MEG-01"),
+    cheatsheet: [{ title: "Ages of British Poetry", body: "Chaucer (Canterbury Tales), Metaphysical Poets (John Donne), Milton (Paradise Lost), Romantics (Wordsworth, Keats) & Modernists (T.S. Eliot)." }],
+    mock: [{ q: "Who is the leading figure of Metaphysical Poetry famous for 'conceits'?", opts: ["John Donne", "William Wordsworth", "Alexander Pope", "Alfred Tennyson"], ans: 0, exp: "John Donne pioneered Metaphysical poetry and elaborate conceits." }]
+  },
+  {
+    code: "MEG-02", name: "British Drama (M.A. English)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MEG-02"),
+    cheatsheet: [{ title: "Key Plays", body: "Marlowe (Doctor Faustus), Shakespeare (Hamlet, A Midsummer Night's Dream), Shaw (Pygmalion), Beckett (Waiting for Godot)." }],
+    mock: [{ q: "'Waiting for Godot' by Samuel Beckett belongs to which theatrical movement?", opts: ["Restoration Comedy", "Theatre of the Absurd", "Kitchen Sink Drama", "Elizabethan Revenge Tragedy"], ans: 1, exp: "Waiting for Godot is the landmark play of the Theatre of the Absurd." }]
+  },
+  {
+    code: "MEG-03", name: "British Novel (M.A. English)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MEG-03"),
+    cheatsheet: [{ title: "Novel Traditions", body: "Fielding (Tom Jones), Jane Austen (Pride and Prejudice), Dickens (Great Expectations), George Eliot (Middlemarch), E.M. Forster (A Passage to India)." }],
+    mock: [{ q: "Who wrote 'Middlemarch: A Study of Provincial Life'?", opts: ["Jane Austen", "George Eliot (Mary Ann Evans)", "Charlotte Brontë", "Virginia Woolf"], ans: 1, exp: "George Eliot published Middlemarch in 1871–72." }]
+  },
+  {
+    code: "MEG-04", name: "Aspects of Language (M.A. English)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MEG-04"),
+    cheatsheet: [{ title: "Linguistic Foundations", body: "Saussure (Langue vs Parole, Signifier/Signified), Chomsky (Competence vs Performance, TG Grammar), Sociolinguistics & Varieties of English." }],
+    mock: [{ q: "Ferdinand de Saussure distinguished between abstract language system and actual speech as:", opts: ["Competence vs Performance", "Langue vs Parole", "Deep vs Surface Structure", "Phoneme vs Allophone"], ans: 1, exp: "Saussure introduced Langue (system) and Parole (individual utterance)." }]
+  },
+  {
+    code: "MEG-05", name: "Literary Criticism and Theory (M.A. English)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MEG-05"),
+    cheatsheet: [{ title: "Classical to Postmodern Theory", body: "Aristotle (Poetics - Mimesis & Catharsis), Wordsworth's Preface, New Criticism, Marxism, Feminism & Derrida's Deconstruction." }],
+    mock: [{ q: "In Aristotle's 'Poetics', the purgation of pity and fear through tragedy is called:", opts: ["Hamartia", "Catharsis", "Anagnorisis", "Peripeteia"], ans: 1, exp: "Catharsis refers to emotional purification/purgation in tragedy." }]
+  },
+  {
+    code: "MPS-001", name: "Political Theory (M.A. Political Science)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MPS-001"),
+    cheatsheet: [{ title: "Ideologies & Concepts", body: "Liberalism, Marxism, Conservatism, Feminism, Multiculturalism, Justice (Rawls & Nozick) & Sovereignty." }],
+    mock: [{ q: "Robert Nozick's 'Anarchy, State, and Utopia' advocates which theory of justice?", opts: ["Egalitarian Justice", "Entitlement Theory (Libertarianism)", "Utilitarianism", "Communitarianism"], ans: 1, exp: "Nozick defended a minimal state and Entitlement Theory of justice." }]
+  },
+  {
+    code: "MPS-002", name: "International Relations: Theory and Problems", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MPS-002"),
+    cheatsheet: [{ title: "Global Politics & Theory", body: "Neorealism (Kenneth Waltz), Neoliberal Institutionalism, World-Systems Theory (Wallerstein), Nuclear Proliferation & Global Governance." }],
+    mock: [{ q: "Structural Realism (Neorealism) was systematically formulated by:", opts: ["Hans Morgenthau", "Kenneth Waltz", "Joseph Nye", "Alexander Wendt"], ans: 1, exp: "Kenneth Waltz's 'Theory of International Politics' (1979) established Neorealism." }]
+  },
+  {
+    code: "MPS-003", name: "India: Democracy and Development", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MPS-003"),
+    cheatsheet: [{ title: "Indian Political Economy", body: "Planning Commission to NITI Aayog, Green Revolution, Caste & Identity Politics, Social Movements & Panchayati Raj (73rd Amendment)." }],
+    mock: [{ q: "Which Constitutional Amendment gave constitutional status to Panchayati Raj Institutions?", opts: ["42nd Amendment", "44th Amendment", "73rd Amendment", "86th Amendment"], ans: 2, exp: "The 73rd Amendment Act (1992) constitutionalized Panchayati Raj." }]
+  },
+  {
+    code: "MPS-004", name: "Comparative Politics: Issues and Trends", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MPS-004"),
+    cheatsheet: [{ title: "Comparative Approaches", body: "Systems Approach (David Easton), Structural-Functionalism (Gabriel Almond), State-Society Relations, Nationalism & Democratization." }],
+    mock: [{ q: "Who defined politics as the 'authoritative allocation of values for a society'?", opts: ["Gabriel Almond", "David Easton", "Max Weber", "Harold Lasswell"], ans: 1, exp: "David Easton introduced the Input-Output Systems model of politics." }]
+  },
+  {
+    code: "MHI-01", name: "Ancient and Medieval Societies (M.A. History)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MHI-01"),
+    cheatsheet: [{ title: "World Civilizations & Feudalism", body: "Bronze Age Civilizations (Mesopotamia, Egypt, China), Greco-Roman Slavery, Feudalism in Europe & Transition to Capitalism." }],
+    mock: [{ q: "The famous Hammurabi's Code of Laws belonged to which ancient civilization?", opts: ["Egyptian", "Babylonian (Mesopotamia)", "Chinese", "Roman"], ans: 1, exp: "King Hammurabi ruled Babylon in ancient Mesopotamia." }]
+  },
+  {
+    code: "MHI-02", name: "Modern World (M.A. History)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MHI-02"),
+    cheatsheet: [{ title: "Modern Global Transformations", body: "Renaissance & Enlightenment, French & Industrial Revolutions, Imperialism, World Wars I & II, Russian Revolution & Decolonization." }],
+    mock: [{ q: "The Bolshevik Revolution in Russia took place in the year:", opts: ["1905", "1914", "1917", "1922"], ans: 2, exp: "The Russian (Bolshevik) Revolution occurred in October/November 1917." }]
+  },
+  {
+    code: "MHI-04", name: "Political Structures in India (M.A. History)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MHI-04"),
+    cheatsheet: [{ title: "State Formation in India", body: "Janapadas to Mauryan Empire, Gupta Polity, Chola Local Self-Government, Delhi Sultanate Iqta & Mughal Jagirdari." }],
+    mock: [{ q: "Which South Indian dynasty is renowned for its autonomous village assemblies (Ur and Sabha)?", opts: ["Pallavas", "Cholas", "Rashtrakutas", "Chalukyas"], ans: 1, exp: "The Uttaramerur inscriptions detail Chola village self-government." }]
+  },
+  {
+    code: "MHI-05", name: "History of Indian Economy (M.A. History)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MHI-05"),
+    cheatsheet: [{ title: "Economic Historiography", body: "Agrarian taxation (Zabt), Indian Ocean trade, Deindustrialization debate, Drain of Wealth (Dadabhai Naoroji) & Railways." }],
+    mock: [{ q: "Who propounded the 'Drain of Wealth' theory in 'Poverty and Un-British Rule in India'?", opts: ["R.C. Dutt", "Dadabhai Naoroji", "M.G. Ranade", "G.K. Gokhale"], ans: 1, exp: "Dadabhai Naoroji formulated the Drain of Wealth theory." }]
+  },
+  {
+    code: "MSO-001", name: "Sociological Theories and Concepts (M.A. Sociology)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MSO-001"),
+    cheatsheet: [{ title: "Modern & Postmodern Theory", body: "Talcott Parsons (AGIL), Robert Merton (Middle-Range Theory, Manifest/Latent Functions), Giddens (Structuration) & Bourdieu (Habitus)." }],
+    mock: [{ q: "Who introduced the concepts of 'Habitus' and 'Cultural Capital'?", opts: ["Anthony Giddens", "Pierre Bourdieu", "Jurgen Habermas", "Michel Foucault"], ans: 1, exp: "Pierre Bourdieu developed Habitus, Field, and Cultural Capital." }]
+  },
+  {
+    code: "MSO-002", name: "Research Methodologies and Methods (M.A. Sociology)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MSO-002"),
+    cheatsheet: [{ title: "Epistemology & Methods", body: "Positivism, Phenomenology, Hermeneutics, Feminist Methodology, Participatory Rural Appraisal (PRA) & Triangulation." }],
+    mock: [{ q: "Combining multiple methods or data sources to cross-validate social research findings is called:", opts: ["Triangulation", "Operationalization", "Falsification", "Reductionism"], ans: 0, exp: "Triangulation enhances validity by combining qualitative and quantitative methods." }]
+  },
+  {
+    code: "MSO-003", name: "Sociology of Development (M.A. Sociology)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MSO-003"),
+    cheatsheet: [{ title: "Development Paradigms", body: "Modernization Theory (W.W. Rostow), Dependency Theory (A.G. Frank), Sustainable Development, Human Development Index & Displacement." }],
+    mock: [{ q: "Andre Gunder Frank is best known for developing which theory?", opts: ["Modernization Theory", "Dependency Theory (Development of Underdevelopment)", "Rational Choice Theory", "Functionalism"], ans: 1, exp: "A.G. Frank argued peripheral nations are underdeveloped due to capitalist exploitation." }]
+  },
+  {
+    code: "MSO-004", name: "Sociology in India (M.A. Sociology)", courses: ["MA"], pattern: "Descriptive (100 Marks)",
+    pyqs: SESSIONS_24_26("MSO-004"),
+    cheatsheet: [{ title: "Perspectives on Indian Society", body: "Indological (G.S. Ghurye, Louis Dumont), Structural-Functional (M.N. Srinivas, S.C. Dube), Marxist (A.R. Desai) & Subaltern (Ranajit Guha)." }],
+    mock: [{ q: "Who authored 'Social Background of Indian Nationalism' from a Marxist perspective?", opts: ["M.N. Srinivas", "A.R. Desai", "Louis Dumont", "Yogendra Singh"], ans: 1, exp: "A.R. Desai analyzed Indian nationalism through a Marxist framework." }]
   }
 ];
